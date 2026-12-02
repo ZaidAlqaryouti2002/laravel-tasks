@@ -1,0 +1,3 @@
+@extends('layouts.admin')
+@section('title','Category Details')
+@section('content')<h1 class="h3">Category Details</h1><div class="card"><div class="card-body">@if($category->image)<img class="mb-3" width="120" src="{{ asset('storage/'.$category->image) }}" alt="Category image">@endif<p>Name: {{ $category->name }}</p><p>Description: {{ $category->description }}</p><a class="btn btn-warning" href="{{ route('categories.edit',$category->id) }}">Edit</a> <a class="btn btn-secondary" href="{{ route('categories.index') }}">Back</a></div></div>@endsection

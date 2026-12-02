@@ -1,0 +1,3 @@
+@extends('layouts.admin')
+@section('title','User Details')
+@section('content')<h1 class="h3">User Details</h1><div class="card"><div class="card-body"><p>Name: {{ $user->name }}</p><p>Email: {{ $user->email }}</p><p>Email verified: {{ $user->email_verified_at ?? 'Not verified' }}</p><a class="btn btn-warning" href="{{ route('editUser',$user->id) }}">Edit</a> <a class="btn btn-secondary" href="{{ route('users.index') }}">Back</a></div></div>@endsection

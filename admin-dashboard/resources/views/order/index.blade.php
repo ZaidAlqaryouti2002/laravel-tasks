@@ -1,0 +1,5 @@
+@extends('layouts.admin')
+@section('title','Orders')
+@section('content')<div class="d-flex justify-content-between mb-3"><h1 class="h3">Orders</h1><a class="btn btn-primary" href="{{ route('orders.create') }}">Add order</a></div><table class="table table-striped bg-white"><thead><tr><th>ID</th><th>Order #</th><th>User ID</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+@forelse($orders as $order)<tr><td>{{ $order->id }}</td><td>{{ $order->order_number }}</td><td>{{ $order->user_id }}</td><td>{{ $order->total }}</td><td>{{ $order->status }}</td><td><a class="btn btn-sm btn-outline-info" href="{{ route('orders.show',$order->id) }}">View</a> <a class="btn btn-sm btn-outline-warning" href="{{ route('orders.edit',$order->id) }}">Edit</a> <form class="d-inline" method="POST" action="{{ route('orders.destroy',$order->id) }}">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>@empty<tr><td colspan="6">No orders found.</td></tr>@endforelse
+</tbody></table>@endsection

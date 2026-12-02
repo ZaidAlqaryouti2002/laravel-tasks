@@ -1,0 +1,3 @@
+@extends('layouts.admin')
+@section('title','Order Item Details')
+@section('content')<h1 class="h3">Order Item Details</h1><div class="card"><div class="card-body"><p>Order ID: {{ $orderItem->order_id }}</p><p>Product ID: {{ $orderItem->product_id }}</p><p>Product: {{ $orderItem->product_name }}</p><p>Quantity: {{ $orderItem->quantity }}</p><p>Unit price: {{ $orderItem->unit_price }}</p><p>Subtotal: {{ $orderItem->subtotal }}</p><a class="btn btn-warning" href="{{ route('ordersitem.edit',$orderItem->id) }}">Edit</a> <a class="btn btn-secondary" href="{{ route('ordersitem.index') }}">Back</a></div></div>@endsection

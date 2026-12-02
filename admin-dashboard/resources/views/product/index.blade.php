@@ -1,0 +1,5 @@
+@extends('layouts.admin')
+@section('title','Products')
+@section('content')<div class="d-flex justify-content-between mb-3"><h1 class="h3">Products</h1><a class="btn btn-primary" href="{{ route('products.create') }}">Add product</a></div><table class="table table-striped bg-white"><thead><tr><th>ID</th><th>Name</th><th>Price</th><th>Quantity</th><th>Seller ID</th><th>Category ID</th><th>Actions</th></tr></thead><tbody>
+@forelse($products as $product)<tr><td>{{ $product->id }}</td><td>{{ $product->name }}</td><td>{{ $product->price }}</td><td>{{ $product->quantity }}</td><td>{{ $product->seller_id }}</td><td>{{ $product->category_id }}</td><td><a class="btn btn-sm btn-outline-info" href="{{ route('products.show',$product->id) }}">View</a> <a class="btn btn-sm btn-outline-warning" href="{{ route('products.edit',$product->id) }}">Edit</a> <form class="d-inline" method="POST" action="{{ route('products.destroy',$product->id) }}">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>@empty<tr><td colspan="7">No products found.</td></tr>@endforelse
+</tbody></table>@endsection
